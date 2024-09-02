@@ -37,8 +37,6 @@ cd /root/trav_ws/
 colcon build --symlink-install
 source install/setup.bash
 ```
-## Running the traversability.
-```ros2 launch orb_slam3_ros2_wrapper unirobot.launch.py```
 
 ## Important information:
 Please consider using the VLP-16. Heavy lidars such as OS-128 can lead to very fast RAM memory exhaustion if loop closing is enabled (it is enabled for ORB-SLAM3).
@@ -82,3 +80,6 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 You can use this ```https://www.andre-gaschler.com/rotationconverter/``` to find your values in quaternion. The existing parameter is for a lidar pointed to the front of the robot (You can see how it is placed in the simulation)
+
+## Running the traversability.
+```ros2 launch orb_slam3_ros2_wrapper unirobot.launch.py```
