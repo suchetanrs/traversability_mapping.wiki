@@ -41,8 +41,10 @@ source install/setup.bash
 ## Important information:
 Please consider using the VLP-16. Heavy lidars such as OS-128 can lead to very fast RAM memory exhaustion if loop closing is enabled (it is enabled for ORB-SLAM3).
 
+Please rebuild the packages after making parameter changes. The information to do this is given in the upcoming sections.
+
 ## After this, you need to set the parameters to be able to run traversability successfully.
-Inside the docker container there are 3 configuration files you need to tune to run traversability with ORB-SLAM3. These changes are saved and you don't need to rebuild the docker container after making the change.
+Inside the docker container there are 3 configuration files you need to tune to run traversability with ORB-SLAM3. These changes are saved and you don't need to rebuild the docker container after making the change. However, you need to rebuild the packages within the container.
 ### ORB-SLAM3 configuration.
 The path of the file you need to edit inside the docker container is: 
 ```/root/colcon_ws/src/orb_slam3_ros2_wrapper/params/gazebo_rgbd.yaml```
@@ -72,10 +74,14 @@ T_SLAMFrameToLidarFrame:
     y: 0.0
     z: 0.6
 ```
-After making this edit, please rebuild the traversability package using: 
+After making these edits, please rebuild the everything using:
 ```
 cd /home/traversability/traversability_mapping && ./build.sh
+cd /home/orb/ORB_SLAM3 && ./build.sh
 cd /root/trav_ws/
+colcon build --symlink-install
+source install/setup.bash
+cd /root/colcon_ws/
 colcon build --symlink-install
 source install/setup.bash
 ```
