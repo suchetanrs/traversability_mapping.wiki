@@ -37,6 +37,9 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
+## Important information:
+Please consider using the VLP-16. Heavy lidars such as OS-128 can lead to very fast RAM memory exhaustion if loop closing is enabled (it is enabled for ORB-SLAM3).
+
 ## After this, you need to set the parameters to be able to run traversability successfully.
 Inside the docker container there are 3 configuration files you need to tune to run traversability with ORB-SLAM3.
 ### ORB-SLAM3 configuration.
